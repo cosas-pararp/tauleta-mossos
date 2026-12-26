@@ -44,6 +44,14 @@ button.b.g{background:var(--bg3);border:1px solid var(--ln)}button.b.ok{backgrou
 .unit{background:var(--bg2);border:1px solid var(--ln);border-top:4px solid var(--red);padding:10px;border-radius:4px;min-height:80px}
 .tb{display:flex;gap:4px;margin-top:10px}.tb button{background:var(--bg3);color:var(--tx);border:1px solid var(--ln);border-radius:4px;padding:3px 10px;cursor:pointer}.tb .x{margin-left:auto;background:var(--ko);color:#fff;border-color:var(--ko)}.unit[draggable=true]{cursor:grab}
 .mapbox{position:relative;display:inline-block;max-width:100%;border:1px solid var(--ln)}.mapbox img{display:block;max-width:100%;height:auto}.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center}.pin span{display:block;background:#000c;color:#fff;font-size:12px;padding:1px 6px;border-radius:3px;white-space:nowrap;margin-bottom:2px}.pin:after{content:"";display:block;width:14px;height:14px;background:var(--red);border:2px solid #fff;border-radius:50%;margin:0 auto}
+#radio{position:fixed;left:12px;bottom:12px;width:270px;background:var(--bg2);color:var(--tx);border:1px solid var(--ln);border-top:3px solid var(--red);border-radius:6px;z-index:35;font-size:14px;box-shadow:0 4px 14px #0006}
+#radio .rh{padding:8px 12px;cursor:pointer;font-weight:600;user-select:none}#radio .rb{padding:0 12px 12px}
+#radio .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-left:6px}
+#radio .rbtn{display:block;width:100%;margin:6px 0;padding:16px 8px;background:var(--bg3);color:var(--tx);border:1px solid var(--ln);border-radius:6px;font:inherit;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#radio .rbtn.tx{background:var(--red);color:#fff}#radio .rbtn:disabled{opacity:.4;cursor:not-allowed}
+#radio .rm{font-size:12px;color:var(--mut);margin:4px 0;min-height:16px}#radio .rl{font-size:12px;max-height:130px;overflow:auto;margin-top:6px}
+#radio .rl div{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-top:1px solid var(--ln)}
+@media(max-width:600px){#radio{width:calc(100% - 24px)}}
 .unit b{font-size:17px}.unit div{font-size:13px;color:var(--mut);margin-top:4px}
 .back{margin-bottom:12px}
 .login{max-width:380px;margin:8vh auto;background:var(--bg2);border:1px solid var(--ln);border-top:4px solid var(--red);padding:24px;border-radius:6px}
@@ -59,7 +67,7 @@ button.b.g{background:var(--bg3);border:1px solid var(--ln)}button.b.ok{backgrou
 @media print{body>*:not(#sheet){display:none!important}#sheet{position:static;padding:0}#sheet .bar{display:none}}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style></head><body>
-<div id="app" style="padding:24px">Cargando tableta… (v2) — si este texto no desaparece, el script no se está ejecutando.</div><div id="sv" style="display:none;position:fixed;right:12px;bottom:12px;background:#1f9d4a;color:#fff;padding:6px 12px;border-radius:4px;z-index:40;font-size:13px">Guardando…</div><div id="sheet"></div>
+<div id="app" style="padding:24px">Cargando tableta… (v2) — si este texto no desaparece, el script no se está ejecutando.</div><div id="radio" style="display:none"></div><div id="sv" style="display:none;position:fixed;right:12px;bottom:12px;background:#1f9d4a;color:#fff;padding:6px 12px;border-radius:4px;z-index:40;font-size:13px">Guardando…</div><div id="sheet"></div>
 <script>
 window.addEventListener("error",function(e){var d=document.createElement("pre");d.style.cssText="color:#fff;background:#a00;padding:12px;margin:0;white-space:pre-wrap";d.textContent="ERROR: "+e.message+" (línea "+e.lineno+")";document.body.insertBefore(d,document.body.firstChild)});
 /* ==== CONFIGURACIÓN PARA GITHUB PAGES ====
@@ -75,9 +83,9 @@ if(typeof google==="undefined"||!google.script){window.google={script:{run:(func
   fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"Error del servidor");if(ok)ok(j.result)}).catch(fail)}}})}
  return mk(null,null)})()}}}
-window.__p=0;function P(n){window.__p=n;document.getElementById("app").textContent="Script OK (v18) — parte "+n+" de 6 cargada"}
-document.getElementById("app").textContent="Script básico OK (v18). Cargando aplicación…";
-setTimeout(function(){if(typeof draw!=="function"){var d=document.createElement("pre");d.style.cssText="color:#fff;background:#a60;padding:12px;margin:0;white-space:pre-wrap";d.textContent="DIAGNÓSTICO v18: última parte cargada = "+window.__p+" de 6. draw="+typeof draw;document.body.insertBefore(d,document.body.firstChild)}},3000);
+window.__p=0;function P(n){window.__p=n;document.getElementById("app").textContent="Script OK (v20) — parte "+n+" de 6 cargada"}
+document.getElementById("app").textContent="Script básico OK (v20). Cargando aplicación…";
+setTimeout(function(){if(typeof draw!=="function"){var d=document.createElement("pre");d.style.cssText="color:#fff;background:#a60;padding:12px;margin:0;white-space:pre-wrap";d.textContent="DIAGNÓSTICO v20: última parte cargada = "+window.__p+" de 6. draw="+typeof draw;document.body.insertBefore(d,document.body.firstChild)}},3000);
 </script>
 <script>
 function showErr(m){document.body.insertAdjacentHTML("afterbegin","<pre style='color:#fff;background:#a00;padding:12px;margin:0;white-space:pre-wrap'>Error: "+String(m).replace(/</g,"&lt;")+"</pre>")}
@@ -126,7 +134,7 @@ var SANC=[["ns","Sin sanción (archivo)","Sense sanció (arxiu)"],["am","Amonest
 var ESTADO=[["tr","En trámite","En tràmit","pe"],["sa","Sancionado","Sancionat","ko"],["ar","Archivado","Arxivat","ok"]];
 var EXT=[["fel","Felicitación","Felicitació","ok"],["ano","Anotación","Anotació","pe"],["inc","Incidencia","Incidència","pe"],["amo","Amonestación","Amonestació","ko"],["san","Sanción","Sanció","ko"]];
 var isEvaluator=u=>ADM.includes(u.rank)||hasF(u,"instr")||u.rank===RK_V||u.rank===RK_M;
-var canEval=(a,b)=>{if(a.plate===b.plate)return false;if(isSup(a)&&isEvaluator(b)&&(lv(a.rank)>=TOPLV||lv(a.rank)>lv(b.rank)))return true;const t=b.rank;if(ADM.includes(a.rank)||hasF(a,"instr")||a.rank===RK_V)return t===RK_P||t===RK_M;if(a.rank===RK_M)return t===RK_P;return false};
+var canEval=(a,b)=>{if(a.plate===b.plate||b.baja)return false;if(isSup(a)&&isEvaluator(b)&&(lv(a.rank)>=TOPLV||lv(a.rank)>lv(b.rank)))return true;const t=b.rank;if(ADM.includes(a.rank)||hasF(a,"instr")||a.rank===RK_V)return t===RK_P||t===RK_M;if(a.rank===RK_M)return t===RK_P;return false};
 var isA=u=>ADM.includes(u.rank),isV=u=>VER.includes(u.rank),isS=u=>ADM.includes(u.rank)||u.rank==="Cap de Torn"||hasF(u,"scc"),canManageF=u=>ADM.includes(u.rank)||hasF(u,"instr");
 var locked=()=>!isS(me)&&(!me.unit||isWait(me));
 var pad=n=>String(n).padStart(4,"0");
@@ -162,10 +170,11 @@ function draw(){
  <div class="f"><label>${L("Contraseña","Contrasenya")}</label><input id="lw" type="password"></div>
  ${err?`<div class="err">${err}</div>`:""}<button class="b" style="width:100%" onclick="login()">${L("Entrar","Entrar")}</button></div>`;return}
  me=S.users.find(u=>u.plate===me.plate&&u.name===me.name)||me;
+ if(me.baja){me=null;err=L("Tu cuenta está de baja.","El teu compte està de baixa.");draw();return}
  $("app").innerHTML=head()+'<div class="lay"><main>'+(V[v]?V[v]():"")+"</main>"+svcPanel()+"</div>"}
 function go(x){v=x;tmp={};draw();scrollTo(0,0)}
 function login(){if(!ready){err="Cargando…";draw();return}const n=$("ln").value.trim().toLowerCase(),p=$("lp").value.trim(),w=$("lw").value;
- const u=S.users.find(u=>u.name.toLowerCase()===n&&u.plate===p&&u.pass===w);
+ const u=S.users.find(u=>u.name.toLowerCase()===n&&u.plate===p&&u.pass===w&&!u.baja);
  if(!u){err=L("Datos incorrectos.","Dades incorrectes.");draw();return}err="";me=u;v="home";draw()}
 var back=()=>`<button class="b g back" onclick="go('home')">← ${L("Menú","Menú")}</button>`;
 var lockBox=()=>locked()?`<div class="lock">${L("Aún no tienes unidad asignada (entra en servicio para que te puedan asignar). Un administrador, Cap de Torn o gestor (Medòl-0/Comtal-0) te la asignará. Mientras tanto solo puedes usar Avisos, Mensajes, Mapa ABPs y Mis informes.","Encara no tens unitat assignada (entra en servei perquè et puguin assignar). Un administrador, Cap de Torn o gestor (Medòl-0/Comtal-0) te l'assignarà. Mentrestant només pots fer servir Avisos, Missatges, Mapa ABPs i Els meus informes.")}
@@ -181,7 +190,7 @@ forms(){const adm=isA(me);
  let h=back()+`<h2>${L("Formaciones","Formacions")}</h2><div class="card"><b>${L("Mis formaciones","Les meves formacions")}:</b> ${fn(me).map(n=>`<span class="badge ok" style="margin-right:6px">${esc(n)}</span>`).join("")||"—"}</div>`;
  if(!canManageF(me))return h;
  h+=`<h3>${L("Asignar formaciones","Assignar formacions")}</h3><p style="color:var(--mut)">${L("Puedes marcar varias formaciones a cada agente.","Pots marcar diverses formacions a cada agent.")}${adm?"":" "+L("La formación Instructor/Formador solo la asigna un admin.","La formació Instructor/Formador només l'assigna un admin.")}</p>`;
- h+=S.users.map(u=>`<div class="card"><b>${esc(u.name)}</b> (${esc(u.plate)}) | ${esc(u.rank)}<div class="row" style="margin-top:8px">${S.forms.map(f=>`<label style="display:flex;gap:6px;align-items:center;color:var(--tx);font-size:14px;margin:0"><input type="checkbox" style="width:auto" ${hasF(u,f.id)?"checked":""} ${f.instr&&!adm?"disabled":""} data-p="${esc(u.plate)}" data-f="${f.id}" onchange="togF(this)">${esc(f.name)}</label>`).join("")}</div></div>`).join("");
+ h+=S.users.filter(u=>!u.baja).map(u=>`<div class="card"><b>${esc(u.name)}</b> (${esc(u.plate)}) | ${esc(u.rank)}<div class="row" style="margin-top:8px">${S.forms.map(f=>`<label style="display:flex;gap:6px;align-items:center;color:var(--tx);font-size:14px;margin:0"><input type="checkbox" style="width:auto" ${hasF(u,f.id)?"checked":""} ${f.instr&&!adm?"disabled":""} data-p="${esc(u.plate)}" data-f="${f.id}" onchange="togF(this)">${esc(f.name)}</label>`).join("")}</div></div>`).join("");
  if(adm)h+=`<h3>${L("Catálogo de formaciones","Catàleg de formacions")}</h3><div class="card"><div class="row"><div class="f"><label>${L("Nombre de la formación","Nom de la formació")}</label><input id="nfm"></div><button class="b" onclick="addFm()">${L("Crear","Crear")}</button></div>${S.forms.map(f=>`<div class="row" style="margin-top:8px;align-items:center"><div class="f">${esc(f.name)}${f.scc?" (SCC)":f.instr?" (Instructor)":""}</div>${f.scc||f.instr?"":`<button class="b ko" onclick="delFm('${f.id}')">✕</button>`}</div>`).join("")}</div>`;
  return h},
 evals(){const targets=S.users.filter(u=>canEval(me,u)),list=S.evals.filter(e=>canSeeEval(me,e)).slice().reverse(),sel=(id,o)=>`<select id="${id}">${o}</select>`,fi=(id,l,t,v)=>`<div><label>${l}</label><input id="${id}" type="${t||"text"}" ${v!==undefined?`value="${esc(v)}"`:""}></div>`,ro=(l,v)=>`<div><label>${l}</label><input readonly value="${esc(v)}"></div>`;
@@ -196,7 +205,7 @@ evals(){const targets=S.users.filter(u=>canEval(me,u)),list=S.evals.filter(e=>ca
  h+=`<h3>${isSup(me)?L("Evaluaciones visibles para tu rango","Avaluacions visibles pel teu rang"):L("Mis evaluaciones","Les meves avaluacions")}</h3>`;
  return h+(list.map(e=>{const r=EVR[e.res]||EVR.me;return `<div class="card"><div class="row" style="align-items:center"><div class="f"><b>${e.no?"Nº "+pad(e.no)+" · ":""}${esc(e.toName)}</b> (${esc(e.to)}) | ${esc(e.toRank)}<br><small style="color:var(--mut)">${L("Evaluó","Avaluà")}: ${esc(e.fromName)} (${esc(e.from)}) | ${esc(e.fromRank)} · ${esc(e.date)}${e.per?" · "+esc(e.per):""}</small></div><span class="badge ${r[2]}">${L(r[0],r[1])}</span><span class="badge pe">${L("Media","Mitjana")} ${evAvg(e)}</span><button class="b g" data-i="${e.id}" onclick="pdfEval(this.dataset.i)">PDF</button></div><div style="margin-top:8px;font-size:13px;color:var(--mut)">${EVC.map(c=>L(c[1],c[2])+": <b style='color:var(--tx)'>"+esc((e.sc||{})[c[0]]??"-")+"</b>").join(" · ")}</div>${e.obs?`<p style="white-space:pre-wrap;margin:8px 0 0">${esc(e.obs)}</p>`:""}</div>`}).join("")||`<p>${L("Sin evaluaciones.","Sense avaluacions.")}</p>`)},
 expedientes(){const fi=(id,l,ty,v)=>`<div><label>${l}</label><input id="${id}" type="${ty||"text"}" ${v!==undefined?`value="${esc(v)}"`:""}></div>`,ro=(l,v)=>`<div><label>${l}</label><input readonly value="${esc(v)}"></div>`,sel=(id,o)=>`<select id="${id}">${o}</select>`,opt=(a,i)=>a.map(z=>`<option value="${z[0]}">${L(z[1],z[2])}</option>`).join(""),today=new Date().toISOString().slice(0,10),list=S.users.filter(u=>canExp(me,u)).sort((a,b)=>a.name.localeCompare(b.name)),t=tmp.exp?list.find(u=>u.plate===tmp.exp):(isSup(me)?null:me);
- if(!t)return back()+`<h2>${L("Expedientes","Expedients")}</h2><div class="tiles">${list.map(u=>`<button class="tile" data-p="${esc(u.plate)}" onclick="openExp(this)">${esc(u.name)}<small>${esc(u.plate)} | ${esc(rk(u))}</small></button>`).join("")}</div>`;
+ if(!t)return back()+`<h2>${L("Expedientes","Expedients")}</h2><div class="tiles">${list.map(u=>`<button class="tile" data-p="${esc(u.plate)}" onclick="openExp(this)">${esc(u.name)}<small>${esc(u.plate)} | ${esc(rk(u))}${u.baja?" · BAJA":""}</small></button>`).join("")}</div>`;
  const ents=S.expedientes.filter(x=>x.to===t.plate).slice().reverse(),evs=S.evals.filter(e=>e.to===t.plate&&canSeeEval(me,e)).slice().reverse();
  return back()+(isSup(me)?`<button class="b g back" style="margin-left:6px" onclick="tmp.exp='';draw()">← ${L("Expedientes","Expedients")}</button>`:"")+`<h2>${L("Expediente","Expedient")}: ${esc(t.name)}</h2><div class="card"><b>Placa:</b> ${esc(t.plate)} · <b>${L("Rango","Rang")}:</b> ${esc(t.rank)}<br><b>${L("Formaciones","Formacions")}:</b> ${fn(t).map(esc).join(", ")||"—"}${t.unit&&t.duty?`<br><b>${L("Unidad","Unitat")}:</b> ${isWait(t)?L("Esperando asignación","Esperant assignació"):esc(t.unit)}`:""}</div>`+
  (canWriteExp(me,t)?`<div class="sec"><h4>${L("Nuevo expediente · datos generales","Nou expedient · dades generals")}</h4><div class="grid">${fi("xp_mun",L("Municipio","Municipi"))}${fi("xp_com","Comarca")}${fi("xp_date",L("Fecha de apertura","Data d'obertura"),"date",today)}${fi("xp_hora","Hora","time")}</div></div>
@@ -226,7 +235,7 @@ mis(){
 avisos(){const canE=a=>me.duty&&!isWait(me)&&me.unit&&a.unit===me.unit,list=S.avisos.slice().reverse().sort((a,b)=>canE(b)-canE(a));
  return back()+`<h2>${L("Avisos","Avisos")}</h2><p style="color:var(--mut)">${L("Solo puedes editar las notas de los avisos asignados a tu unidad.","Només pots editar les notes dels avisos assignats a la teva unitat.")}</p>`+(list.map(a=>`<div class="card"${canE(a)?' style="border-left:4px solid var(--ok)"':""}><b>${esc(a.gestor)} - ${a.n}</b> · ${esc(a.street)} <span class="badge ${canE(a)?"ok":"pe"}">${canE(a)?L("Tu unidad","La teva unitat"):esc(a.unit||"—")}</span><p>${esc(a.facts)}</p><label>${L("Notas de la dotación","Notes de la dotació")}</label>${canE(a)?`<textarea onchange="noteA('${a.n}',this.value)">${esc(a.notes||"")}</textarea>`:`<div style="white-space:pre-wrap">${esc(a.notes||"—")}</div>`}</div>`).join("")||`<p>${L("No hay avisos.","No hi ha avisos.")}</p>`)},
 msgs(){const mine=S.msgs.filter(m=>m.to==="*"||m.to===me.plate||m.from===me.plate).slice().reverse();
- return back()+`<h2>${L("Mensajes","Missatges")}</h2><p style="color:var(--mut);font-size:13px">${L("Los mensajes son una herramienta de trabajo: los superiores pueden consultar las conversaciones de su personal.","Els missatges són una eina de treball: els superiors poden consultar les converses del seu personal.")}</p><div class="card"><div class="row"><div class="f"><label>${L("Para","Per a")}</label><select id="mt">${canBcast(me)?`<option value="*">${L("📢 Todo el cuerpo","📢 Tot el cos")}</option>`:""}${S.users.filter(u=>u.plate!==me.plate).map(u=>`<option value="${esc(u.plate)}">${esc(u.name)} (${esc(u.plate)})</option>`).join("")}</select></div><div class="f" style="flex:3 1 300px"><label>${L("Mensaje","Missatge")}</label><input id="mm"></div><button class="b" onclick="sendM()">${L("Enviar","Enviar")}</button></div></div>`+
+ return back()+`<h2>${L("Mensajes","Missatges")}</h2><p style="color:var(--mut);font-size:13px">${L("Los mensajes son una herramienta de trabajo: los superiores pueden consultar las conversaciones de su personal.","Els missatges són una eina de treball: els superiors poden consultar les converses del seu personal.")}</p><div class="card"><div class="row"><div class="f"><label>${L("Para","Per a")}</label><select id="mt">${canBcast(me)?`<option value="*">${L("📢 Todo el cuerpo","📢 Tot el cos")}</option>`:""}${S.users.filter(u=>u.plate!==me.plate&&!u.baja).map(u=>`<option value="${esc(u.plate)}">${esc(u.name)} (${esc(u.plate)})</option>`).join("")}</select></div><div class="f" style="flex:3 1 300px"><label>${L("Mensaje","Missatge")}</label><input id="mm"></div><button class="b" onclick="sendM()">${L("Enviar","Enviar")}</button></div></div>`+
  mine.map(m=>`<div class="msg"><small>${m.to==="*"?`<b>${L("MENSAJE GENERAL","MISSATGE GENERAL")}</b> · `:""}${m.from===me.plate?L("Enviado a","Enviat a")+" "+(m.to==="*"?L("todo el cuerpo","tot el cos"):m.to):L("De","De")+" "+m.fromName} · ${m.when}</small><br>${esc(m.text)}</div>`).join("")+supSec()},
 mapa(){const k=tmp.abp||"BCN",m=S.mapa[k],ed=isA(me);
  let h=back()+`<h2>${L("Mapa ABPs","Mapa ABPs")}</h2><div class="row" style="margin-bottom:10px">${["BCN","MT"].map(a=>`<button class="b ${a===k?"":"g"}" data-k="${a}" onclick="tmp.abp=this.dataset.k;draw()">${esc(S.abp[a])}</button>`).join("")}</div>`;
@@ -256,7 +265,7 @@ units(){if(!isA(me))return back();
  <div class="card"><label>ABP Barcelona</label><input value="${esc(S.abp.BCN)}" onchange="S.abp.BCN=this.value;save()"><label style="margin-top:8px">ABP Manresa/Terrassa</label><input value="${esc(S.abp.MT)}" onchange="S.abp.MT=this.value;save()"></div>`},
 users(){if(!isA(me))return back();
  return back()+`<h2>${L("Cuentas y logo","Comptes i logo")}</h2><div class="card"><div class="row"><div class="f"><label>${L("Nombre y apellidos","Nom i cognoms")}</label><input id="un"></div><div class="f"><label>${L("Nº de placa","Núm. de placa")}</label><input id="up"></div><div class="f"><label>${L("Contraseña","Contrasenya")}</label><input id="uw"></div><div class="f"><label>${L("Rango","Rang")}</label><select id="ur">${R.map(r=>`<option>${r}</option>`).join("")}</select></div><button class="b" onclick="addUser()">${L("Crear cuenta","Crear compte")}</button></div>${err?`<div class="err">${err}</div>`:""}</div>
- <div class="card">${S.users.map(u=>`<div class="row" style="margin-bottom:6px;align-items:center"><div class="f">${esc(u.name)} · ${esc(u.plate)} · ${esc(rk(u))}</div></div>`).join("")}</div>
+ <div class="card">${S.users.map(u=>`<div class="row" style="margin-bottom:6px;align-items:center"><div class="f">${esc(u.name)} · ${esc(u.plate)} · ${esc(rk(u))}</div>${u.baja?`<span class="badge ko">${L("BAJA","BAIXA")}</span>`:""}${u.plate===me.plate?"":`<button class="b ${u.baja?"ok":"ko"}" data-p="${esc(u.plate)}" onclick="bajaU(this)">${u.baja?L("Reactivar","Reactivar"):tmp.baja===u.plate?L("¿Seguro? Pulsa otra vez","Segur? Prem una altra vegada"):L("Dar de baja","Donar de baixa")}</button>`}</div>`).join("")}</div>
  <div class="card"><label>${L("Título junto al logo (cabecera)","Títol al costat del logo (capçalera)")}</label><input value="${esc(S.brand)}" onchange="S.brand=this.value;save();draw()"></div>
  <div class="card"><label>${L("Logo (arriba a la izquierda)","Logo (a dalt a l'esquerra)")}</label><input type="file" accept="image/*" onchange="setLogo(this)"> <button class="b g" style="margin-top:8px" onclick="S.logo='';save();draw()">${L("Restaurar 4 cuadrados","Restaurar 4 quadrats")}</button></div>`}};
 P(4);
@@ -345,6 +354,7 @@ function mapClick(e,el){if(!isA(me)||!tmp.pin)return;const r=el.getBoundingClien
 function mapPinLbl(el){if(!isA(me))return;const p=S.mapa[mapK()].pins.find(x=>String(x.id)===el.dataset.i);if(p){p.label=el.value.replace(/[<>]/g,"");save();draw()}}
 function mapPinDel(el){if(!isA(me))return;const m=S.mapa[mapK()];m.pins=m.pins.filter(x=>String(x.id)!==el.dataset.i);save();draw()}
 function mapImg(inp){const f=inp.files[0];if(!f||!isA(me))return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{let w=1400,q=.72,d;do{const sc=Math.min(1,w/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",q);w-=250;q-=.07}while(d.length>700000&&w>400);S.mapa[mapK()].img=d;save();draw()};im.src=rd.result};rd.readAsDataURL(f)}
+function bajaU(el){if(!isA(me))return;const p=el.dataset.p,u=S.users.find(x=>x.plate===p);if(!u||p===me.plate)return;if(u.baja){u.baja=false;save();draw();return}if(tmp.baja!==p){tmp.baja=p;draw();return}u.baja=true;u.duty=false;u.unit="";tmp.baja="";save();draw()}
 function assign(p,u){const x=S.users.find(y=>y.plate===p);if(!x.duty)return;x.unit=u;save();draw()}
 function addAv(){const f=$("af").value.trim(),s=$("as").value.trim();if(!f||!s)return;S.avN++;S.avisos.push({n:String(S.avN).padStart(2,"0"),gestor:$("ag").value||"Gestor",street:s,facts:f,unit:$("au").value,notes:""});save();draw()}
 function noteA(n,t){const a=S.avisos.find(x=>x.n===String(n)||x.n===n);if(a){a.notes=t;save()}}
@@ -356,5 +366,40 @@ function sendM(){const t=$("mm").value.trim();if(!t)return;if($("mt").value==="*
 P(6);
 </script>
 <script>
-draw();pull(true);setInterval(()=>pull(false),8000);
+var radio={on:false,open:false,stream:null,rec:null,chunks:[],recording:false,last:-1,q:[],playing:false,talking:"",mute:false,log:[],err:"",ac:null,timer:0};
+function beep(f){try{const o=radio.ac.createOscillator(),g=radio.ac.createGain();o.frequency.value=f||880;g.gain.value=.08;o.connect(g);g.connect(radio.ac.destination);o.start();o.stop(radio.ac.currentTime+.09)}catch(e){}}
+function radioOn(){radio.err="";try{radio.ac=radio.ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){radio.err=L("Este navegador/entorno no permite usar el micrófono. Abre la web desde GitHub Pages (https).","Aquest navegador/entorn no permet fer servir el micròfon. Obre la web des de GitHub Pages (https).");radioUI();return}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(st=>{st.getAudioTracks().forEach(t=>t.enabled=false);radio.stream=st;radio.on=true;radio.last=-1;radio.err="";radioUI();radioPoll()}).catch(e=>{radio.err=L("No se pudo acceder al micrófono: ","No s'ha pogut accedir al micròfon: ")+(e&&e.name||e)+". "+L("Si estás dentro de Apps Script, el micrófono está bloqueado: usa la versión de GitHub Pages.","Si ets dins d'Apps Script, el micròfon està bloquejat: fes servir la versió de GitHub Pages.");radioUI()})}
+function radioOff(){radio.on=false;radio.q=[];radio.playing=false;radio.talking="";try{radio.stream&&radio.stream.getTracks().forEach(t=>t.stop())}catch(e){}radio.stream=null;radioUI()}
+function chKey(c){return c==="mal"?"malla":"u:"+me.unit}
+function pttStart(c){if(!radio.on||radio.recording||!me||!me.duty)return;if(c==="int"&&!me.unit)return;
+ const mt=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||"";
+ try{radio.chunks=[];radio.stream.getAudioTracks().forEach(t=>t.enabled=true);const r=new MediaRecorder(radio.stream,mt?{mimeType:mt,audioBitsPerSecond:16000}:{audioBitsPerSecond:16000});radio.rec=r;radio.ch=c;radio.t0=Date.now();
+  r.ondataavailable=e=>{if(e.data&&e.data.size)radio.chunks.push(e.data)};r.onstop=()=>radioSend(c,r.mimeType||mt||"audio/webm");r.start();radio.recording=true;beep(1000);
+  const b=document.getElementById(c==="mal"?"r_mal":"r_int");if(b)b.classList.add("tx");radio.timer=setTimeout(pttStop,15000)}catch(e){radio.err="Error: "+(e&&e.message||e);radio.recording=false;radioUI()}}
+function pttStop(){if(!radio.recording)return;radio.recording=false;clearTimeout(radio.timer);try{radio.rec.stop()}catch(e){}radio.stream.getAudioTracks().forEach(t=>t.enabled=false);beep(700);document.querySelectorAll("#radio .rbtn").forEach(b=>b.classList.remove("tx"))}
+function radioSend(c,mime){const ms=Date.now()-radio.t0,blob=new Blob(radio.chunks,{type:mime});if(blob.size<1200||ms<350){radioUI();return}
+ const fr=new FileReader();fr.onload=()=>{const d=fr.result;if(d.length>95000){radio.err=L("Mensaje demasiado largo (máx. ~15 s).","Missatge massa llarg (màx. ~15 s).");radioUI();return}
+  const meta={from:me.name,rank:me.rank,plate:me.plate,ms:ms};addLog({from:me.name,rank:me.rank,ch:c,ms:ms,audio:d,mine:true});
+  google.script.run.withFailureHandler(e=>{radio.err=L("No se pudo enviar: ","No s'ha pogut enviar: ")+(e&&e.message||e);radioUI()}).radioSend(chKey(c),d,meta);radioUI()};fr.readAsDataURL(blob)}
+function addLog(it){it.t=new Date().toLocaleTimeString().slice(0,5);radio.log.unshift(it);radio.log=radio.log.slice(0,8)}
+function radioQueue(it){radio.q.push(it);if(!radio.playing)radioNext()}
+function radioNext(){const it=radio.q.shift();if(!it){radio.playing=false;radio.talking="";radioUI();return}radio.playing=true;radio.talking=it.from+" ("+it.rank+") · "+(it.ch==="mal"?"Malla":"Interna");radioUI();
+ try{const a=new Audio(it.audio);a.onended=a.onerror=()=>radioNext();a.play().catch(()=>radioNext())}catch(e){radioNext()}}
+function radioPlay(i){const it=radio.log[i];if(it){try{new Audio(it.audio).play()}catch(e){}}}
+function radioPoll(){if(!radio.on||!me||!me.duty||radio.recording)return;const ch=["malla"];if(me.unit)ch.push("u:"+me.unit);
+ google.script.run.withFailureHandler(()=>{}).withSuccessHandler(r=>{if(!r||!radio.on)return;radio.last=r.last;const its=r.items||[];its.forEach(m=>{const mine=m.plate===me.plate;if(mine)return;const it={from:m.from,rank:m.rank,ch:m.ch==="malla"?"mal":"int",ms:m.ms,audio:m.audio,mine:false};addLog(it);if(!radio.mute)radioQueue(it)});if(its.length)radioUI()}).radioPoll(radio.last,ch)}
+function radioUI(){const el=document.getElementById("radio");if(!el)return;if(!me||!me.duty){el.style.display="none";if(radio.on)radioOff();return}el.style.display="block";if(radio.recording)return;
+ const un=me.unit?(isWait(me)?L("Esperando asignación","Esperant assignació"):me.unit):"—";
+ let h=`<div class="rh" onclick="radio.open=!radio.open;radioUI()">📻 ${L("Radio","Ràdio")}${radio.on?'<span class="dot"></span>':""}</div>`;
+ if(radio.open){h+='<div class="rb">';
+  if(!radio.on)h+=`<button class="b ok" style="width:100%" onclick="radioOn()">${L("Activar radio (pide el micrófono)","Activar ràdio (demana el micròfon)")}</button>`;
+  else{const pd='oncontextmenu="return false" onpointerdown="pttStart(this.dataset.c)" onpointerup="pttStop()" onpointerleave="pttStop()" onpointercancel="pttStop()"';
+   h+=`<button class="rbtn" id="r_int" data-c="int" ${me.unit?"":"disabled"} ${pd}>🎙 ${L("Interna","Interna")} · ${esc(un)}</button><button class="rbtn" id="r_mal" data-c="mal" ${pd}>🎙 Malla</button><div class="rm">${radio.talking?"🔊 "+esc(radio.talking):L("Mantén pulsado para hablar","Mantén premut per parlar")}</div>
+   <label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--tx);font-size:13px"><input type="checkbox" style="width:auto" ${radio.mute?"checked":""} onchange="radio.mute=this.checked;radioUI()">${L("Silenciar entrada","Silenciar entrada")}</label><button class="b g" style="width:100%;margin-top:8px" onclick="radioOff()">${L("Apagar radio","Apagar ràdio")}</button>
+   <div class="rl">${radio.log.map((x,i)=>`<div><span>${x.t} ${x.mine?"→":esc(x.from)} · ${x.ch==="mal"?"Malla":"Int."} · ${Math.round(x.ms/1000)}s</span><a href="#" onclick="radioPlay(${i});return false" style="color:var(--tx)">▶</a></div>`).join("")}</div>`}
+  if(radio.err)h+=`<div class="err" style="font-size:12px">${esc(radio.err)}</div>`;h+="</div>"}
+ if(el._h!==h){el._h=h;el.innerHTML=h}}
+draw();pull(true);setInterval(()=>pull(false),8000);setInterval(radioUI,1500);setInterval(radioPoll,2000);
 </script></body></html>
